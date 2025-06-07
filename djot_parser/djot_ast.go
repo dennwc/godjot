@@ -400,7 +400,16 @@ func BuildDjotAst(document []byte) []TreeNode[DjotNode] {
 	tokens := djot_tokenizer.BuildDjotTokens(document)
 	context := BuildDjotContext(document, tokens)
 	ast := buildDjotAst(document, context, DjotLocalContext{}, tokens)
+	updateIndexes(ast[:])
 	return ast
+}
+
+func updateIndexes(tree []TreeNode[DjotNode]) {
+	for i := range tree {
+		n := &tree[i]
+		n.Index = i
+		updateIndexes(n.Children[:])
+	}
 }
 
 func isTight(list tokenizer.TokenList[djot_tokenizer.DjotToken]) bool {
