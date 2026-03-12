@@ -274,8 +274,8 @@ func BuildDjotTokens(document []byte) tokenizer.TokenList[DjotToken] {
 			continue
 		}
 
-		// Force resets for ReferenceDefBlock if any
-		if lastBlockType == ReferenceDefBlock {
+		// Force resets for ReferenceDefBlock / FootnoteDefBlock if any
+		if lastBlockType == ReferenceDefBlock || (lastBlockType == FootnoteDefBlock && potentialReset) {
 			closeBlockLevelsUntil(state, state, resetBlockAt)
 		}
 
