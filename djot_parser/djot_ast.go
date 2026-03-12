@@ -498,7 +498,9 @@ func buildDjotAst(
 					}
 				}
 				if columns != len(activeTableProps.Alignments) {
-					groupElementsInsert[i] = &TreeNode[DjotNode]{Type: TableNode}
+					tableNode := &TreeNode[DjotNode]{Type: TableNode}
+					groupElementsInsert[i] = tableNode
+					groupElements = append(groupElements, tableNode)
 					activeTableProps = TableProps{TableIndex: i, IsHeader: false, Alignments: make([]string, columns)}
 				}
 				if len(alignments) == columns {
@@ -561,9 +563,17 @@ func buildDjotAst(
 				}
 				activeListLastItemSparse = list[i+openToken.JumpToPair-1].End < list[i+openToken.JumpToPair].Start
 			default:
+				pop := 0
 				if len(groupElements) > 0 && groupElements[len(groupElements)-1].Type.IsList() {
-					groupElementsPop[i] = 1
+					pop++
 					groupElements = groupElements[:len(groupElements)-1]
+				}
+				if len(groupElements) > 0 && groupElements[len(groupElements)-1].Type == TableNode {
+					pop++
+					groupElements = groupElements[:len(groupElements)-1]
+				}
+				if pop > 0 {
+					groupElementsPop[i] = pop
 				}
 			}
 			if openToken.Type != djot_tokenizer.ListItemBlock {
