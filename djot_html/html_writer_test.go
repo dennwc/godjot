@@ -29,6 +29,9 @@ func printDjot(text string) string {
 const examplesDir = "examples"
 
 func TestDownloadExample(t *testing.T) {
+	if os.Getenv("DOWNLOAD_EXAMPLES") != "1" {
+		t.SkipNow()
+	}
 	normalize := func(line string) string {
 		line = strings.Trim(line, "\r\n\t")
 		line = strings.TrimPrefix(line, "<pre><code>")
