@@ -1,11 +1,10 @@
 package djot_html
 
 import (
+	"maps"
 	"strings"
 
-	"maps"
-
-	. "github.com/sivukhin/godjot/v2/djot_parser"
+	. "github.com/dennwc/godjot/v2/djot_parser"
 )
 
 func StandaloneNodeConverter(state ConversionState[*HtmlWriter], tag string) *HtmlWriter {

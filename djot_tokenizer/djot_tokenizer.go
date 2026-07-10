@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"strings"
 
-	"github.com/sivukhin/godjot/v2/tokenizer"
+	"github.com/dennwc/godjot/v2/tokenizer"
 )
 
 func BuildInlineDjotTokens(

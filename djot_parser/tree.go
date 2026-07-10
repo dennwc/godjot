@@ -1,6 +1,6 @@
 package djot_parser
 
-import "github.com/sivukhin/godjot/v2/tokenizer"
+import "github.com/dennwc/godjot/v2/tokenizer"
 
 type TreeNode[T ~int] struct {
 	Type       T

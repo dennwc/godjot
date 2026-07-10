@@ -3,8 +3,6 @@ package djot_html
 import (
 	_ "embed"
 	"testing"
-
-	. "github.com/sivukhin/godjot/v2/djot_parser"
 )
 
 //go:embed bench/sample01.djot
