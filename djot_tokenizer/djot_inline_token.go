@@ -13,21 +13,12 @@ var (
 	InlineTokenStartSymbol         = tokenizer.NewByteMask([]byte("!\"$'()*+-.:<=>[\\]^_`{|}~")).Or(tokenizer.SpaceNewLineByteMask)
 )
 
-const RecordStartSymbol = true
-
-var StartSymbols = make(map[byte]struct{})
-
 func MatchInlineToken(
 	r tokenizer.TextReader,
 	s tokenizer.ReaderState,
 	tokenType DjotToken,
 ) (tokenizer.ReaderState, bool) {
-	state, ok := matchInlineToken(r, s, tokenType)
-	//goland:noinspection GoBoolExpressions
-	if RecordStartSymbol && ok && !r.IsEmpty(s) {
-		StartSymbols[r[s]] = struct{}{}
-	}
-	return state, ok
+	return matchInlineToken(r, s, tokenType)
 }
 
 func matchInlineToken(
